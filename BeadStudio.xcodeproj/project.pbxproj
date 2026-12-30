@@ -1,0 +1,440 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000001 /* BeadStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000001 /* BeadStudioApp.swift */; };
+		A1000002 /* ColorScience.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000002 /* ColorScience.swift */; };
+		A1000003 /* BeadPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000003 /* BeadPalette.swift */; };
+		A1000004 /* BeadProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000004 /* BeadProject.swift */; };
+		A1000021 /* LibraryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000021 /* LibraryItem.swift */; };
+		A1000022 /* BeadLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000022 /* BeadLibraryView.swift */; };
+		A1000005 /* StudioViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000005 /* StudioViewModel.swift */; };
+		A1000006 /* ImageToBeadConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000006 /* ImageToBeadConverter.swift */; };
+		A1000007 /* BlueprintExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000007 /* BlueprintExporter.swift */; };
+		A1000020 /* PhotoLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000020 /* PhotoLibrarySaver.swift */; };
+		A1000008 /* BeadCanvasRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000008 /* BeadCanvasRenderer.swift */; };
+		A1000009 /* PegboardCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000009 /* PegboardCanvasView.swift */; };
+		A1000010 /* PalettePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000010 /* PalettePanelView.swift */; };
+		A1000011 /* ImageImportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000011 /* ImageImportSheet.swift */; };
+		A1000012 /* IroningSimulatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000012 /* IroningSimulatorView.swift */; };
+		A1000013 /* BlueprintAndMaterialsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000013 /* BlueprintAndMaterialsView.swift */; };
+		A1000014 /* ProjectDialogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000014 /* ProjectDialogsView.swift */; };
+		A1000015 /* MainStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000015 /* MainStudioView.swift */; };
+		A1000016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1000016 /* Assets.xcassets */; };
+		A1000017 /* CodedPatternAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000017 /* CodedPatternAssistantView.swift */; };
+		A1000018 /* ExportPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000018 /* ExportPreviewSheet.swift */; };
+		A1000019 /* MultiTouchCanvasOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000019 /* MultiTouchCanvasOverlay.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F1000000 /* 豆豆工坊.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "豆豆工坊.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1000001 /* BeadStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeadStudioApp.swift; sourceTree = "<group>"; };
+		F1000002 /* ColorScience.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorScience.swift; sourceTree = "<group>"; };
+		F1000003 /* BeadPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeadPalette.swift; sourceTree = "<group>"; };
+		F1000004 /* BeadProject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeadProject.swift; sourceTree = "<group>"; };
+		F1000021 /* LibraryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryItem.swift; sourceTree = "<group>"; };
+		F1000022 /* BeadLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeadLibraryView.swift; sourceTree = "<group>"; };
+		F1000005 /* StudioViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioViewModel.swift; sourceTree = "<group>"; };
+		F1000006 /* ImageToBeadConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageToBeadConverter.swift; sourceTree = "<group>"; };
+		F1000007 /* BlueprintExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueprintExporter.swift; sourceTree = "<group>"; };
+		F1000020 /* PhotoLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaver.swift; sourceTree = "<group>"; };
+		F1000008 /* BeadCanvasRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeadCanvasRenderer.swift; sourceTree = "<group>"; };
+		F1000009 /* PegboardCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PegboardCanvasView.swift; sourceTree = "<group>"; };
+		F1000010 /* PalettePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PalettePanelView.swift; sourceTree = "<group>"; };
+		F1000011 /* ImageImportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageImportSheet.swift; sourceTree = "<group>"; };
+		F1000012 /* IroningSimulatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IroningSimulatorView.swift; sourceTree = "<group>"; };
+		F1000013 /* BlueprintAndMaterialsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlueprintAndMaterialsView.swift; sourceTree = "<group>"; };
+		F1000014 /* ProjectDialogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectDialogsView.swift; sourceTree = "<group>"; };
+		F1000015 /* MainStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainStudioView.swift; sourceTree = "<group>"; };
+		F1000016 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F1000017 /* CodedPatternAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodedPatternAssistantView.swift; sourceTree = "<group>"; };
+		F1000018 /* ExportPreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportPreviewSheet.swift; sourceTree = "<group>"; };
+		F1000019 /* MultiTouchCanvasOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiTouchCanvasOverlay.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B1000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G1000000 = {
+			isa = PBXGroup;
+			children = (
+				G1000001 /* Sources */,
+				G1000007 /* Resources */,
+				G1000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G1000001 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				G1000002 /* BeadStudio */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		G1000002 /* BeadStudio */ = {
+			isa = PBXGroup;
+			children = (
+				F1000001 /* BeadStudioApp.swift */,
+				G1000003 /* Models */,
+				G1000004 /* ViewModels */,
+				G1000005 /* Services */,
+				G1000006 /* Views */,
+			);
+			path = BeadStudio;
+			sourceTree = "<group>";
+		};
+		G1000003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F1000002 /* ColorScience.swift */,
+				F1000003 /* BeadPalette.swift */,
+				F1000004 /* BeadProject.swift */,
+				F1000021 /* LibraryItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G1000004 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F1000005 /* StudioViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		G1000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F1000006 /* ImageToBeadConverter.swift */,
+				F1000007 /* BlueprintExporter.swift */,
+				F1000020 /* PhotoLibrarySaver.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G1000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F1000008 /* BeadCanvasRenderer.swift */,
+				F1000009 /* PegboardCanvasView.swift */,
+				F1000010 /* PalettePanelView.swift */,
+				F1000011 /* ImageImportSheet.swift */,
+				F1000012 /* IroningSimulatorView.swift */,
+				F1000013 /* BlueprintAndMaterialsView.swift */,
+				F1000014 /* ProjectDialogsView.swift */,
+				F1000015 /* MainStudioView.swift */,
+				F1000017 /* CodedPatternAssistantView.swift */,
+				F1000018 /* ExportPreviewSheet.swift */,
+				F1000019 /* MultiTouchCanvasOverlay.swift */,
+				F1000022 /* BeadLibraryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G1000007 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F1000016 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G1000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1000000 /* 豆豆工坊.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T1000001 /* BeadStudio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1000002 /* Build configuration list for PBXNativeTarget "BeadStudio" */;
+			buildPhases = (
+				B1000002 /* Sources */,
+				B1000001 /* Frameworks */,
+				B1000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BeadStudio;
+			productName = BeadStudio;
+			productReference = F1000000 /* 豆豆工坊.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P1000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = C1000001 /* Build configuration list for PBXProject "BeadStudio" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_CN,
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = G1000000;
+			productRefGroup = G1000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T1000001 /* BeadStudio */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B1000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000016 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B1000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000001 /* BeadStudioApp.swift in Sources */,
+				A1000002 /* ColorScience.swift in Sources */,
+				A1000003 /* BeadPalette.swift in Sources */,
+				A1000004 /* BeadProject.swift in Sources */,
+				A1000021 /* LibraryItem.swift in Sources */,
+				A1000022 /* BeadLibraryView.swift in Sources */,
+				A1000005 /* StudioViewModel.swift in Sources */,
+				A1000006 /* ImageToBeadConverter.swift in Sources */,
+				A1000007 /* BlueprintExporter.swift in Sources */,
+				A1000020 /* PhotoLibrarySaver.swift in Sources */,
+				A1000008 /* BeadCanvasRenderer.swift in Sources */,
+				A1000009 /* PegboardCanvasView.swift in Sources */,
+				A1000010 /* PalettePanelView.swift in Sources */,
+				A1000011 /* ImageImportSheet.swift in Sources */,
+				A1000012 /* IroningSimulatorView.swift in Sources */,
+				A1000013 /* BlueprintAndMaterialsView.swift in Sources */,
+				A1000014 /* ProjectDialogsView.swift in Sources */,
+				A1000015 /* MainStudioView.swift in Sources */,
+				A1000017 /* CodedPatternAssistantView.swift in Sources */,
+				A1000018 /* ExportPreviewSheet.swift in Sources */,
+				A1000019 /* MultiTouchCanvasOverlay.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C2000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C2000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C2000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = H726FVP665;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "豆豆工坊";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要权限以将导出的高清拼豆图纸保存到您的相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以导入照片并将其智能转换为拼豆图纸。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.laba.beadstudio.20261230;
+				PRODUCT_NAME = "豆豆工坊";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C2000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = H726FVP665;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "豆豆工坊";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要权限以将导出的高清拼豆图纸保存到您的相册。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以导入照片并将其智能转换为拼豆图纸。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.laba.beadstudio.20261230;
+				PRODUCT_NAME = "豆豆工坊";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C1000001 /* Build configuration list for PBXProject "BeadStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2000001 /* Debug */,
+				C2000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C1000002 /* Build configuration list for PBXNativeTarget "BeadStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2000003 /* Debug */,
+				C2000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = P1000001 /* Project object */;
+}

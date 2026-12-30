@@ -1,0 +1,27 @@
+# Xcode & SwiftPM
+.build/
+.swiftpm/
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.moved-aside
+*.xcuserstate
+*.hmap
+*.ipa.tmp
+
+# Build artifacts & local release bundles
+# (Releases should be uploaded to GitHub Releases rather than committed to git history)
+releases/
+*.dmg
+*.ipa
+豆豆工坊.app/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Temporary
+/tmp/

@@ -1,0 +1,74 @@
+name: Build & Release (.dmg & .ipa)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-apple:
+    name: Build macOS DMG & iOS IPA
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          echo "Available Xcode:"
+          ls -d /Applications/Xcode*.app || true
+          xcodebuild -version
+
+      - name: Package macOS (.dmg)
+        run: |
+          mkdir -p releases
+          chmod +x scripts/build_macos_app.sh scripts/package_releases.sh
+          ./scripts/build_macos_app.sh
+          DMG_STAGE=$(mktemp -d)
+          cp -R "豆豆工坊.app" "$DMG_STAGE/"
+          ln -s /Applications "$DMG_STAGE/Applications"
+          hdiutil create -volname "豆豆工坊 BeadStudio" -srcfolder "$DMG_STAGE" -ov -format UDZO releases/BeadStudio-macOS.dmg
+          rm -rf "$DMG_STAGE"
+
+      - name: Package iOS/iPadOS Unsigned (.ipa)
+        run: |
+          mkdir -p releases
+          xcodebuild \
+            -project BeadStudio.xcodeproj \
+            -scheme BeadStudio \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build_ios \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+          IPA_STAGE=$(mktemp -d)
+          mkdir -p "$IPA_STAGE/Payload"
+          cp -R "build_ios/Build/Products/Release-iphoneos/豆豆工坊.app" "$IPA_STAGE/Payload/"
+          (cd "$IPA_STAGE" && zip -qr "$GITHUB_WORKSPACE/releases/BeadStudio-iOS-unsigned.ipa" Payload)
+          rm -rf "$IPA_STAGE" build_ios
+
+      - name: List Release Artifacts
+        run: ls -lh releases/
+
+      - name: Upload to GitHub Release (on tag push)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            releases/BeadStudio-macOS.dmg
+            releases/BeadStudio-iOS-unsigned.ipa
+          generate_release_notes: true
+
+      - name: Upload Artifacts (for manual workflow runs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeadStudio-Installers
+          path: releases/*
