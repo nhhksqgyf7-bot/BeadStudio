@@ -57,11 +57,15 @@ public struct BeadLibraryView: View {
 
     public var body: some View {
         NavigationStack {
-            Group {
-                if isCompact {
-                    compactPosterWallLayout
-                } else {
-                    desktopSteamSplitLayout
+            ZStack {
+                LiquidAmbientBackground(style: .studio)
+
+                Group {
+                    if isCompact {
+                        compactPosterWallLayout
+                    } else {
+                        desktopSteamSplitLayout
+                    }
                 }
             }
             .navigationTitle("我的拼豆库")
@@ -163,9 +167,9 @@ public struct BeadLibraryView: View {
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 7)
-                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 9))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .liquidGlassCapsule(interactive: true)
                 .padding(.horizontal, 12)
                 .padding(.top, 12)
 
@@ -246,8 +250,10 @@ public struct BeadLibraryView: View {
                     }
                 }
             }
-            .frame(width: 270)
-            .background(Color.primary.opacity(0.025))
+            .frame(width: 274)
+            .liquidGlassCard(cornerRadius: 22)
+            .padding(.leading, 10)
+            .padding(.vertical, 10)
 
             Divider()
 

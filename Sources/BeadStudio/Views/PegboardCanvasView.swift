@@ -18,16 +18,7 @@ public struct PegboardCanvasView: View {
             let layout = computeBoardLayout(in: geo.size)
 
             ZStack {
-                // 工作台桌面柔和网格背景
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.94, green: 0.95, blue: 0.98),
-                        Color(red: 0.89, green: 0.91, blue: 0.95)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .ignoresSafeArea()
+                // 透出顶层极光色散底景，让悬浮液态玻璃胶囊拥有真实光学折射
 
                 // 核心高性能拼豆 Canvas（含透明亚克力钉板下方的搨拼底色与原图对齐渲染）
                 ZStack {
@@ -195,97 +186,89 @@ public struct PegboardCanvasView: View {
                             .buttonStyle(.borderedProminent)
                             .controlSize(.mini)
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .shadow(color: .black.opacity(0.1), radius: 6, y: 3)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .liquidGlassCapsule(interactive: false)
                     }
 
                     Spacer()
                 }
                 .padding(.top, 10)
 
-                // 右下角浮动缩放与快捷状态栏
+                // 右下角浮动液态玻璃缩放与快捷状态胶囊
                 VStack {
                     Spacer()
-                    HStack(spacing: 10) {
-                        if let h = hoverCoord, horizontalSizeClass != .compact, vm.project.isValid(row: h.row, col: h.col) {
-                            let cellBead = vm.project.cells[h.row][h.col].flatMap { BeadPaletteLibrary.shared.color(byId: $0) }
-                            Text("行 \(h.row + 1), 列 \(h.col + 1)" + (cellBead.map { " · \($0.code) \($0.name)" } ?? " · 空钉"))
-                                .font(.caption.monospacedDigit())
-                                .lineLimit(1)
-                                .foregroundStyle(.secondary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(.regularMaterial, in: Capsule())
-                        }
-
-                        Spacer()
-
-                        Button {
-                            withAnimation(.snappy) {
-                                vm.simulatorStage = .ironing
-                            }
-                        } label: {
-                            HStack(spacing: 5) {
-                                Image(systemName: "flame.fill")
-                                Text("去熨烫成型")
+                    LiquidGlassGroup(spacing: 10) {
+                        HStack(spacing: 10) {
+                            if let h = hoverCoord, horizontalSizeClass != .compact, vm.project.isValid(row: h.row, col: h.col) {
+                                let cellBead = vm.project.cells[h.row][h.col].flatMap { BeadPaletteLibrary.shared.color(byId: $0) }
+                                Text("行 \(h.row + 1), 列 \(h.col + 1)" + (cellBead.map { " · \($0.code) \($0.name)" } ?? " · 空钉"))
+                                    .font(.caption.monospacedDigit())
                                     .lineLimit(1)
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 7)
+                                    .liquidGlassCapsule(interactive: false)
                             }
-                            .font(.caption.weight(.bold))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(
-                                LinearGradient(
-                                    colors: [.orange, .red],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                ),
-                                in: Capsule()
-                            )
-                            .foregroundStyle(.white)
-                            .shadow(color: .orange.opacity(0.35), radius: 5, y: 2)
-                            .fixedSize(horizontal: true, vertical: false)
-                        }
-                        .buttonStyle(.plain)
 
-                        HStack(spacing: 6) {
-                            Button {
-                                withAnimation(.snappy) {
-                                    vm.zoomScale = max(0.45, vm.zoomScale - 0.2)
-                                }
-                            } label: {
-                                Image(systemName: "minus.magnifyingglass")
-                            }
-                            .buttonStyle(.plain)
-
-                            Text("\(Int(round(vm.zoomScale * 100)))%")
-                                .font(.caption.monospacedDigit().weight(.medium))
-                                .frame(minWidth: 42)
+                            Spacer()
 
                             Button {
                                 withAnimation(.snappy) {
-                                    vm.zoomScale = min(5.5, vm.zoomScale + 0.25)
+                                    vm.simulatorStage = .ironing
                                 }
                             } label: {
-                                Image(systemName: "plus.magnifyingglass")
+                                HStack(spacing: 5) {
+                                    Image(systemName: "flame.fill")
+                                    Text("去熨烫成型")
+                                        .lineLimit(1)
+                                }
+                                .font(.caption.weight(.bold))
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 8)
+                                .foregroundStyle(.white)
+                                .liquidGlassCapsule(tint: Color.orange.opacity(0.82), interactive: true)
+                                .fixedSize(horizontal: true, vertical: false)
                             }
                             .buttonStyle(.plain)
 
-                            Divider().frame(height: 14)
+                            HStack(spacing: 6) {
+                                Button {
+                                    withAnimation(.snappy) {
+                                        vm.zoomScale = max(0.45, vm.zoomScale - 0.2)
+                                    }
+                                } label: {
+                                    Image(systemName: "minus.magnifyingglass")
+                                }
+                                .buttonStyle(.plain)
 
-                            Button {
-                                vm.resetViewport()
-                            } label: {
-                                Text("居中适配")
-                                    .font(.caption.weight(.medium))
+                                Text("\(Int(round(vm.zoomScale * 100)))%")
+                                    .font(.caption.monospacedDigit().weight(.medium))
+                                    .frame(minWidth: 42)
+
+                                Button {
+                                    withAnimation(.snappy) {
+                                        vm.zoomScale = min(5.5, vm.zoomScale + 0.25)
+                                    }
+                                } label: {
+                                    Image(systemName: "plus.magnifyingglass")
+                                }
+                                .buttonStyle(.plain)
+
+                                Divider().frame(height: 14)
+
+                                Button {
+                                    vm.resetViewport()
+                                } label: {
+                                    Text("居中适配")
+                                        .font(.caption.weight(.medium))
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 7)
+                            .liquidGlassCapsule(interactive: true)
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(.regularMaterial, in: Capsule())
-                        .shadow(color: .black.opacity(0.08), radius: 5, y: 2)
                     }
                     .padding(12)
                 }
@@ -363,10 +346,9 @@ public struct PegboardCanvasView: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(.regularMaterial, in: Capsule())
-        .shadow(color: .black.opacity(0.10), radius: 6, y: 3)
+        .padding(.horizontal, 13)
+        .padding(.vertical, 7)
+        .liquidGlassCapsule(interactive: true)
         .fixedSize(horizontal: true, vertical: false)
     }
 

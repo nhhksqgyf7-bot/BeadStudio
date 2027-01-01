@@ -51,7 +51,7 @@ jobs:
             clean build
           IPA_STAGE=$(mktemp -d)
           mkdir -p "$IPA_STAGE/Payload"
-          cp -R "build_ios/Build/Products/Release-iphoneos/豆豆工坊.app" "$IPA_STAGE/Payload/"
+          cp -R "build_ios/Build/Products/Release-iphoneos/BeadStudio.app" "$IPA_STAGE/Payload/"
           (cd "$IPA_STAGE" && zip -qr "$GITHUB_WORKSPACE/releases/BeadStudio-iOS-unsigned.ipa" Payload)
           rm -rf "$IPA_STAGE" build_ios
 

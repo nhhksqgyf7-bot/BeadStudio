@@ -33,7 +33,7 @@ DEVELOPER_DIR="${DEV_DIR}" xcodebuild \
 
 IPA_STAGE="$(mktemp -d)"
 mkdir -p "${IPA_STAGE}/Payload"
-cp -R "${DERIVED}/Build/Products/Release-iphoneos/豆豆工坊.app" "${IPA_STAGE}/Payload/"
+cp -R "${DERIVED}/Build/Products/Release-iphoneos/BeadStudio.app" "${IPA_STAGE}/Payload/"
 (cd "${IPA_STAGE}" && zip -qr "${RELEASE_DIR}/BeadStudio-iOS-unsigned.ipa" Payload)
 rm -rf "${IPA_STAGE}" "${DERIVED}"
 

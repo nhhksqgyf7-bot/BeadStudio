@@ -85,29 +85,32 @@ public struct PalettePanelView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8))
+            .padding(.horizontal, 11)
+            .padding(.vertical, 7)
+            .liquidGlassCapsule(interactive: true)
 
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    ForEach(ColorFamily.allCases) { family in
-                        let selected = (vm.selectedFamily == family)
-                        Button {
-                            vm.selectedFamily = family
-                        } label: {
-                            Text(family.rawValue)
-                                .font(.caption.weight(selected ? .bold : .medium))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(
-                                    selected ? Color.accentColor : Color.primary.opacity(0.06),
-                                    in: Capsule()
-                                )
-                                .foregroundStyle(selected ? .white : .primary)
+                LiquidGlassGroup(spacing: 6) {
+                    HStack(spacing: 6) {
+                        ForEach(ColorFamily.allCases) { family in
+                            let selected = (vm.selectedFamily == family)
+                            Button {
+                                vm.selectedFamily = family
+                            } label: {
+                                Text(family.rawValue)
+                                    .font(.caption.weight(selected ? .bold : .medium))
+                                    .padding(.horizontal, 11)
+                                    .padding(.vertical, 6)
+                                    .foregroundStyle(selected ? .white : .primary)
+                                    .liquidGlassCapsule(
+                                        tint: selected ? Color.accentColor.opacity(0.75) : nil,
+                                        interactive: true
+                                    )
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
+                    .padding(.vertical, 2)
                 }
             }
 
@@ -180,20 +183,17 @@ public struct PalettePanelView: View {
                         .font(.caption2.weight(.bold))
                         .lineLimit(1)
                 }
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 11)
                 .padding(.vertical, 6)
-                .background(
-                    isHL ? Color.orange : Color.primary.opacity(0.08),
-                    in: Capsule()
-                )
                 .foregroundStyle(isHL ? .white : .primary)
+                .liquidGlassCapsule(tint: isHL ? Color.orange.opacity(0.82) : nil, interactive: true)
                 .fixedSize(horizontal: true, vertical: false)
             }
             .buttonStyle(.plain)
             .help("高亮画板与底图上所有同色号位置")
         }
-        .padding(10)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+        .padding(11)
+        .liquidGlassCard(cornerRadius: 16)
     }
 }
 

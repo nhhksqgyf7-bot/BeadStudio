@@ -35,19 +35,19 @@ public struct BlueprintAndMaterialsView: View {
                     .padding(16)
                 }
             } else {
-                HStack(spacing: 0) {
+                HStack(spacing: 12) {
                     materialsMainSection(items: items, useNestedScroll: true)
-                        .padding(20)
+                        .padding(16)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                    Divider()
 
                     ScrollView {
                         exportSidebarContent(items: items)
-                            .padding(18)
+                            .padding(16)
                     }
-                    .frame(width: 330)
-                    .background(.background)
+                    .frame(width: 335)
+                    .liquidGlassCard(cornerRadius: 22)
+                    .padding(.trailing, 10)
+                    .padding(.bottom, 10)
                 }
             }
         }
@@ -181,7 +181,7 @@ public struct BlueprintAndMaterialsView: View {
                 }
             }
             .padding(14)
-            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 16))
+            .liquidGlassCard(cornerRadius: 18)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("1. 导出带色号施工图纸")
@@ -225,7 +225,7 @@ public struct BlueprintAndMaterialsView: View {
                 .disabled(items.isEmpty)
             }
             .padding(14)
-            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 16))
+            .liquidGlassCard(cornerRadius: 18)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("2. 导出立体熨烫质感成品图（无色号）")
@@ -272,7 +272,7 @@ public struct BlueprintAndMaterialsView: View {
                 .disabled(items.isEmpty)
             }
             .padding(14)
-            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 16))
+            .liquidGlassCard(cornerRadius: 18)
 
             VStack(alignment: .leading, spacing: 10) {
                 Text("3. 图纸工程备份与导入 (.json)")
@@ -311,7 +311,7 @@ public struct BlueprintAndMaterialsView: View {
                 }
             }
             .padding(14)
-            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 16))
+            .liquidGlassCard(cornerRadius: 18)
         }
     }
 
@@ -344,7 +344,7 @@ public struct BlueprintAndMaterialsView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity)
-        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 14))
+        .liquidGlassCard(cornerRadius: 16, tint: tint.opacity(0.08))
     }
 
     private func materialRow(item: BeadUsageItem) -> some View {
@@ -420,9 +420,9 @@ public struct BlueprintAndMaterialsView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(item.isPrepared ? Color.green.opacity(0.07) : Color.primary.opacity(0.035))
+        .liquidGlassCard(
+            cornerRadius: 14,
+            tint: item.isPrepared ? Color.green.opacity(0.12) : nil
         )
     }
 }

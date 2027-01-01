@@ -40,15 +40,16 @@ public struct PhotoConverterWorkspaceView: View {
                     .padding(.vertical, 12)
                 }
             } else {
-                HStack(spacing: 0) {
+                HStack(spacing: 10) {
                     desktopPreviewArea
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    Divider()
                     ScrollView {
                         controlsContent
                     }
                     .frame(width: 345)
-                    .background(.background)
+                    .liquidGlassCard(cornerRadius: 22)
+                    .padding(.trailing, 10)
+                    .padding(.bottom, 10)
                 }
             }
         }
@@ -200,10 +201,7 @@ public struct PhotoConverterWorkspaceView: View {
                 }
                 .frame(height: 280)
                 .frame(maxWidth: .infinity)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.primary.opacity(0.045))
-                )
+                .liquidGlassCard(cornerRadius: 18)
             }
         }
         .padding(.horizontal, 16)
@@ -561,10 +559,7 @@ public struct PhotoConverterWorkspaceView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.primary.opacity(0.045))
-        )
+        .liquidGlassCard(cornerRadius: 18)
     }
 
     private func sliderRow(title: String, value: Binding<Double>, range: ClosedRange<Double>, format: String) -> some View {

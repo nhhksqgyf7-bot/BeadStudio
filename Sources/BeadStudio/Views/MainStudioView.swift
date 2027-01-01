@@ -21,18 +21,26 @@ public struct MainStudioView: View {
         #endif
     }
 
+    private var activeAmbientStyle: LiquidAmbientStyle {
+        if vm.primaryModule == .simulator && vm.simulatorStage == .ironing {
+            return vm.detachedDisplayMode ? .showcase : .ironing
+        }
+        return .studio
+    }
+
     public var body: some View {
         ZStack(alignment: .bottom) {
-            VStack(spacing: 0) {
-                // 1. 顶层双大功能导航头（「模拟拼豆」 vs 「现实拼豆工具」）
+            LiquidAmbientBackground(style: activeAmbientStyle)
+
+            VStack(spacing: 6) {
+                // 1. 顶层双大功能悬浮液态玻璃导航岛
                 primaryModuleHeader
+                    .padding(.horizontal, 10)
+                    .padding(.top, 4)
 
-                Divider()
-
-                // 2. 当前板块的二级工序/子工具栏
+                // 2. 当前板块的二级液态玻璃胶囊工序栏
                 secondarySubToolbar
-
-                Divider()
+                    .padding(.horizontal, 10)
 
                 // 3. 主工作台内容区
                 switch vm.primaryModule {
@@ -56,15 +64,14 @@ public struct MainStudioView: View {
                 }
             }
 
-            // 轻提示 Toast 胶囊
+            // 轻提示液态玻璃 Toast 胶囊
             if let toast = vm.toastMessage {
                 Text(toast)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
-                    .background(Color.black.opacity(0.82), in: Capsule())
-                    .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
+                    .liquidGlassCapsule(interactive: false)
                     .padding(.bottom, 24)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -150,53 +157,45 @@ public struct MainStudioView: View {
                 Spacer()
             }
 
-            // 醒目的双大板块胶囊切换卡
-            HStack(spacing: 6) {
-                ForEach(PrimaryModule.allCases) { mod in
-                    let isActive = (vm.primaryModule == mod)
-                    let activeGradient = (mod == .simulator)
-                        ? LinearGradient(colors: [Color.indigo, Color.purple], startPoint: .leading, endPoint: .trailing)
-                        : LinearGradient(colors: [Color.blue, Color.teal], startPoint: .leading, endPoint: .trailing)
+            // 醒目的双大板块液态玻璃胶囊切换卡
+            LiquidGlassGroup(spacing: 6) {
+                HStack(spacing: 6) {
+                    ForEach(PrimaryModule.allCases) { mod in
+                        let isActive = (vm.primaryModule == mod)
+                        let tintColor: Color = (mod == .simulator)
+                            ? Color.indigo.opacity(0.75)
+                            : Color.teal.opacity(0.78)
 
-                    Button {
-                        withAnimation(.snappy(duration: 0.24)) {
-                            vm.primaryModule = mod
-                        }
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: mod.iconName)
-                                .font(.system(size: 14, weight: .bold))
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(mod.rawValue)
-                                    .font(.subheadline.weight(.heavy))
-                                    .lineLimit(1)
-                                if !isCompactLayout {
-                                    Text(mod == .simulator ? "虚拟铺豆 & 电熨斗熨烫" : "图片转拼豆 · 色号图跟拼")
-                                        .font(.system(size: 10, weight: .medium))
-                                        .opacity(isActive ? 0.9 : 0.65)
+                        Button {
+                            withAnimation(.snappy(duration: 0.24)) {
+                                vm.primaryModule = mod
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: mod.iconName)
+                                    .font(.system(size: 14, weight: .bold))
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(mod.rawValue)
+                                        .font(.subheadline.weight(.heavy))
                                         .lineLimit(1)
+                                    if !isCompactLayout {
+                                        Text(mod == .simulator ? "虚拟铺豆 & 电熨斗熨烫" : "图片转拼豆 · 色号图跟拼")
+                                            .font(.system(size: 10, weight: .medium))
+                                            .opacity(isActive ? 0.9 : 0.65)
+                                            .lineLimit(1)
+                                    }
                                 }
                             }
+                            .padding(.horizontal, isCompactLayout ? 13 : 18)
+                            .padding(.vertical, 7)
+                            .fixedSize(horizontal: true, vertical: false)
+                            .foregroundStyle(isActive ? .white : .primary)
+                            .liquidGlassCapsule(tint: isActive ? tintColor : nil, interactive: true)
                         }
-                        .padding(.horizontal, isCompactLayout ? 13 : 18)
-                        .padding(.vertical, 7)
-                        .fixedSize(horizontal: true, vertical: false)
-                        .background(
-                            Group {
-                                if isActive {
-                                    Capsule().fill(activeGradient)
-                                } else {
-                                    Capsule().fill(Color.clear)
-                                }
-                            }
-                        )
-                        .foregroundStyle(isActive ? .white : .primary)
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
             }
-            .padding(4)
-            .background(Color.primary.opacity(0.06), in: Capsule())
 
             if !isCompactLayout {
                 Spacer()
@@ -226,16 +225,16 @@ public struct MainStudioView: View {
                     .help("重做 (⇧⌘Z)")
                 }
 
-                // 手机端：独立「我的拼豆库」入口按钮
+                // 手机端：独立「我的拼豆库」液态玻璃圆按钮
                 if isCompactLayout {
                     Button {
                         vm.showLibrarySheet = true
                     } label: {
                         Image(systemName: "books.vertical.fill")
                             .font(.system(size: 14, weight: .bold))
-                            .frame(width: 34, height: 34)
-                            .background(Color.primary.opacity(0.08), in: Circle())
+                            .frame(width: 36, height: 36)
                             .foregroundStyle(.primary)
+                            .liquidGlassCircle(interactive: true)
                     }
                     .buttonStyle(.plain)
                 }
@@ -299,80 +298,87 @@ public struct MainStudioView: View {
                         Image(systemName: "plus.rectangle.on.folder")
                             .font(.system(size: 15, weight: .semibold))
                             .frame(width: 36, height: 36)
-                            .background(Color.primary.opacity(0.07), in: Circle())
                             .foregroundStyle(.primary)
+                            .liquidGlassCircle(interactive: true)
                     } else {
                         Label("新建 / 模板", systemImage: "plus.rectangle.on.folder")
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .liquidGlassCapsule(interactive: true)
                     }
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.bar)
+        .liquidGlassCard(cornerRadius: 22)
     }
 
     // MARK: - 二级导航栏（随当前所选大功能板块动态展示对应子功能）
     private var secondarySubToolbar: some View {
         HStack(spacing: 12) {
             if vm.primaryModule == .simulator {
-                // 大功能一「模拟拼豆」的工序步骤条：① 钉板铺豆 -> ② 熨烫成型
-                HStack(spacing: 6) {
-                    ForEach(SimulatorStage.allCases) { stage in
-                        let selected = (vm.simulatorStage == stage)
-                        Button {
-                            withAnimation(.snappy) {
-                                vm.simulatorStage = stage
+                // 大功能一「模拟拼豆」的液态玻璃工序胶囊：① 钉板铺豆 -> ② 熨烫成型
+                LiquidGlassGroup(spacing: 6) {
+                    HStack(spacing: 6) {
+                        ForEach(SimulatorStage.allCases) { stage in
+                            let selected = (vm.simulatorStage == stage)
+                            Button {
+                                withAnimation(.snappy) {
+                                    vm.simulatorStage = stage
+                                }
+                            } label: {
+                                HStack(spacing: 5) {
+                                    Image(systemName: stage.iconName)
+                                        .symbolRenderingMode(.monochrome)
+                                    Text(stage.rawValue)
+                                        .lineLimit(1)
+                                }
+                                .font(.caption.weight(selected ? .bold : .medium))
+                                .padding(.horizontal, 13)
+                                .padding(.vertical, 7)
+                                .foregroundStyle(selected ? .white : .primary)
+                                .liquidGlassCapsule(
+                                    tint: selected ? Color.indigo.opacity(0.75) : nil,
+                                    interactive: true
+                                )
+                                .fixedSize(horizontal: true, vertical: false)
                             }
-                        } label: {
-                            HStack(spacing: 5) {
-                                Image(systemName: stage.iconName)
-                                    .symbolRenderingMode(.monochrome)
-                                Text(stage.rawValue)
-                                    .lineLimit(1)
-                            }
-                            .font(.caption.weight(selected ? .bold : .medium))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(
-                                selected ? Color.indigo : Color.primary.opacity(0.06),
-                                in: Capsule()
-                            )
-                            .foregroundStyle(selected ? .white : .primary)
-                            .fixedSize(horizontal: true, vertical: false)
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
 
                 Spacer()
 
                 if isCompactLayout {
-                    HStack(spacing: 8) {
-                        Button {
-                            vm.undo()
-                        } label: {
-                            Image(systemName: "arrow.uturn.backward")
-                                .font(.system(size: 13, weight: .bold))
-                                .frame(width: 30, height: 30)
-                                .background(Color.primary.opacity(0.07), in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(!vm.canUndo)
-                        .opacity(vm.canUndo ? 1.0 : 0.35)
+                    LiquidGlassGroup(spacing: 8) {
+                        HStack(spacing: 8) {
+                            Button {
+                                vm.undo()
+                            } label: {
+                                Image(systemName: "arrow.uturn.backward")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .frame(width: 32, height: 32)
+                                    .liquidGlassCircle(interactive: true)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!vm.canUndo)
+                            .opacity(vm.canUndo ? 1.0 : 0.38)
 
-                        Button {
-                            vm.redo()
-                        } label: {
-                            Image(systemName: "arrow.uturn.forward")
-                                .font(.system(size: 13, weight: .bold))
-                                .frame(width: 30, height: 30)
-                                .background(Color.primary.opacity(0.07), in: Circle())
+                            Button {
+                                vm.redo()
+                            } label: {
+                                Image(systemName: "arrow.uturn.forward")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .frame(width: 32, height: 32)
+                                    .liquidGlassCircle(interactive: true)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!vm.canRedo)
+                            .opacity(vm.canRedo ? 1.0 : 0.38)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(!vm.canRedo)
-                        .opacity(vm.canRedo ? 1.0 : 0.35)
                     }
                 } else {
                     Button {
@@ -388,33 +394,35 @@ public struct MainStudioView: View {
                     .controlSize(.small)
                 }
             } else {
-                // 大功能二「现实拼豆工具」的三大实用工具切换条
+                // 大功能二「现实拼豆工具」的三大实用工具液态玻璃胶囊条
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(RealToolSection.allCases) { sec in
-                            let selected = (vm.realToolSection == sec)
-                            Button {
-                                withAnimation(.snappy) {
-                                    vm.realToolSection = sec
+                    LiquidGlassGroup(spacing: 8) {
+                        HStack(spacing: 8) {
+                            ForEach(RealToolSection.allCases) { sec in
+                                let selected = (vm.realToolSection == sec)
+                                Button {
+                                    withAnimation(.snappy) {
+                                        vm.realToolSection = sec
+                                    }
+                                } label: {
+                                    HStack(spacing: 5) {
+                                        Image(systemName: sec.iconName)
+                                            .symbolRenderingMode(.monochrome)
+                                        Text(sec.rawValue)
+                                            .lineLimit(1)
+                                    }
+                                    .font(.caption.weight(selected ? .bold : .medium))
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 7)
+                                    .foregroundStyle(selected ? .white : .primary)
+                                    .liquidGlassCapsule(
+                                        tint: selected ? Color.teal.opacity(0.78) : nil,
+                                        interactive: true
+                                    )
+                                    .fixedSize(horizontal: true, vertical: false)
                                 }
-                            } label: {
-                                HStack(spacing: 5) {
-                                    Image(systemName: sec.iconName)
-                                        .symbolRenderingMode(.monochrome)
-                                    Text(sec.rawValue)
-                                        .lineLimit(1)
-                                }
-                                .font(.caption.weight(selected ? .bold : .medium))
-                                .padding(.horizontal, 13)
-                                .padding(.vertical, 6)
-                                .background(
-                                    selected ? Color.teal : Color.primary.opacity(0.06),
-                                    in: Capsule()
-                                )
-                                .foregroundStyle(selected ? .white : .primary)
-                                .fixedSize(horizontal: true, vertical: false)
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -436,46 +444,47 @@ public struct MainStudioView: View {
                 }
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 12)
         .padding(.vertical, 6)
-        .background(Color.primary.opacity(0.02))
+        .liquidGlassCard(cornerRadius: 18)
     }
 
-    // MARK: - 模拟拼豆：钉板自由铺豆工作台（垫有底图时底部自动展开该底图专属快捷豆盒托盘）
+    // MARK: - 模拟拼豆：钉板自由铺豆工作台（悬浮液态玻璃岛布局）
     private var simulatorPegboardWorkspace: some View {
         Group {
             if isCompactLayout {
-                VStack(spacing: 0) {
+                VStack(spacing: 6) {
                     PegboardCanvasView(vm: vm)
                     if !vm.underlayTrayItems.isEmpty {
-                        Divider()
                         underlayQuickBeadTray
+                            .padding(.horizontal, 10)
                     }
-                    Divider()
                     compactBottomToolbar
+                        .padding(.horizontal, 10)
+                        .padding(.bottom, 6)
                 }
             } else {
-                HStack(spacing: 0) {
+                HStack(spacing: 10) {
                     desktopLeftToolRail
                         .frame(width: 78)
-                        .background(.background)
+                        .liquidGlassCard(cornerRadius: 22)
+                        .padding(.leading, 10)
+                        .padding(.bottom, 10)
 
-                    Divider()
-
-                    VStack(spacing: 0) {
+                    VStack(spacing: 8) {
                         PegboardCanvasView(vm: vm)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                         if !vm.underlayTrayItems.isEmpty {
-                            Divider()
                             underlayQuickBeadTray
+                                .padding(.bottom, 10)
                         }
                     }
 
-                    Divider()
-
                     PalettePanelView(vm: vm)
                         .frame(width: 295)
-                        .background(.background)
+                        .liquidGlassCard(cornerRadius: 22)
+                        .padding(.trailing, 10)
+                        .padding(.bottom, 10)
                 }
             }
         }
@@ -570,9 +579,9 @@ public struct MainStudioView: View {
                 }
             }
             .padding(.horizontal, 10)
-            .padding(.vertical, 6)
+            .padding(.vertical, 7)
         }
-        .background(.bar)
+        .liquidGlassCard(cornerRadius: 18)
     }
 
     private var desktopLeftToolRail: some View {
@@ -674,41 +683,47 @@ public struct MainStudioView: View {
     }
 
     private var compactBottomToolbar: some View {
-        HStack(spacing: 10) {
-            Button {
-                showCompactPaletteDrawer = true
-            } label: {
-                HStack(spacing: 6) {
-                    BeadSwatchCircle(bead: vm.selectedBead, size: 28, isSelected: true)
-                    Text(vm.selectedBead.code)
-                        .font(.caption.weight(.bold))
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(Color.primary.opacity(0.07), in: Capsule())
-            }
-            .buttonStyle(.plain)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(StudioTool.allCases) { tool in
-                        let sel = (vm.activeTool == tool)
-                        Button {
-                            vm.activeTool = tool
-                        } label: {
-                            Image(systemName: tool.iconName)
-                                .font(.system(size: 15, weight: .semibold))
-                                .frame(width: 36, height: 36)
-                                .background(sel ? Color.indigo : Color.primary.opacity(0.06), in: Circle())
-                                .foregroundStyle(sel ? .white : .primary)
-                        }
-                        .buttonStyle(.plain)
+        LiquidGlassGroup(spacing: 8) {
+            HStack(spacing: 10) {
+                Button {
+                    showCompactPaletteDrawer = true
+                } label: {
+                    HStack(spacing: 6) {
+                        BeadSwatchCircle(bead: vm.selectedBead, size: 28, isSelected: true)
+                        Text(vm.selectedBead.code)
+                            .font(.caption.weight(.bold))
                     }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .liquidGlassCapsule(interactive: true)
+                }
+                .buttonStyle(.plain)
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(StudioTool.allCases) { tool in
+                            let sel = (vm.activeTool == tool)
+                            Button {
+                                vm.activeTool = tool
+                            } label: {
+                                Image(systemName: tool.iconName)
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .frame(width: 38, height: 38)
+                                    .foregroundStyle(sel ? .white : .primary)
+                                    .liquidGlassCircle(
+                                        tint: sel ? Color.indigo.opacity(0.75) : nil,
+                                        interactive: true
+                                    )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.vertical, 2)
                 }
             }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .liquidGlassCard(cornerRadius: 24)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(.bar)
     }
 }

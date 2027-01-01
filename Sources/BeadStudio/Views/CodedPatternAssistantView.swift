@@ -25,27 +25,28 @@ public struct CodedPatternAssistantView: View {
     public var body: some View {
         Group {
             if isCompact {
-                VStack(spacing: 0) {
+                VStack(spacing: 6) {
                     rowGuideBanner
-                    Divider()
+                        .padding(.horizontal, 10)
                     codedBoardCanvas
-                    Divider()
                     compactBottomBar
+                        .padding(.horizontal, 10)
+                        .padding(.bottom, 6)
                 }
             } else {
-                HStack(spacing: 0) {
-                    VStack(spacing: 0) {
+                HStack(spacing: 10) {
+                    VStack(spacing: 8) {
                         rowGuideBanner
-                        Divider()
+                            .padding(.leading, 10)
                         codedBoardCanvas
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                    Divider()
-
                     colorLocatorSidebar
                         .frame(width: 315)
-                        .background(.background)
+                        .liquidGlassCard(cornerRadius: 22)
+                        .padding(.trailing, 10)
+                        .padding(.bottom, 10)
                 }
             }
         }
@@ -177,7 +178,7 @@ public struct CodedPatternAssistantView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(.bar)
+        .liquidGlassCard(cornerRadius: 18)
     }
 
     private func rowStepperControls(gRow: Int) -> some View {
@@ -225,7 +226,7 @@ public struct CodedPatternAssistantView: View {
             let layout = computeLayout(in: geo.size)
 
             ZStack {
-                Color(red: 0.95, green: 0.96, blue: 0.98)
+                Color.clear
                     .ignoresSafeArea()
 
                 if vm.project.totalBeadCount == 0 {
@@ -621,9 +622,9 @@ public struct CodedPatternAssistantView: View {
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .background(.bar)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+        .liquidGlassCard(cornerRadius: 22)
     }
 
     private struct LayoutInfo {

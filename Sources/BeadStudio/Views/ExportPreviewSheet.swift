@@ -24,48 +24,53 @@ public struct ExportPreviewSheet: View {
 
     public var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                // 顶部图片分辨率与状态提示
-                HStack {
-                    Label(
-                        "高清无损 PNG (\(payload.pixelWidth) × \(payload.pixelHeight) px)",
-                        systemImage: "checkmark.seal.fill"
-                    )
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.green)
+            ZStack {
+                LiquidAmbientBackground(style: .showcase)
 
-                    Spacer()
+                VStack(spacing: 8) {
+                    // 顶部图片分辨率与状态提示液态玻璃条
+                    HStack {
+                        Label(
+                            "高清无损 PNG (\(payload.pixelWidth) × \(payload.pixelHeight) px)",
+                            systemImage: "checkmark.seal.fill"
+                        )
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.green)
 
-                    if let status = statusBanner {
-                        Text(status)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(Color.accentColor)
-                            .lineLimit(1)
+                        Spacer()
+
+                        if let status = statusBanner {
+                            Text(status)
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(Color.accentColor)
+                                .lineLimit(1)
+                        }
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .liquidGlassCapsule(interactive: false)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 6)
+
+                    // 可滚动查看的高清成品预览区
+                    ScrollView([.vertical, .horizontal]) {
+                        ImageHelper.swiftUIImage(from: payload.platformImage)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: 680)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                            .shadow(color: .black.opacity(0.16), radius: 12, y: 5)
+                            .padding(18)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    // 底部保存相册与系统分享液态玻璃操作岛
+                    bottomActionButtons
+                        .padding(14)
+                        .liquidGlassCard(cornerRadius: 24)
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 8)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(Color.primary.opacity(0.04))
-
-                // 可滚动查看的高清成品预览区
-                ScrollView([.vertical, .horizontal]) {
-                    ImageHelper.swiftUIImage(from: payload.platformImage)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(maxWidth: 680)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
-                        .padding(18)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(red: 0.94, green: 0.95, blue: 0.97))
-
-                Divider()
-
-                // 底部保存相册与系统分享操作栏
-                bottomActionButtons
-                    .padding(16)
-                    .background(.bar)
             }
             .navigationTitle(payload.title)
             #if os(iOS)

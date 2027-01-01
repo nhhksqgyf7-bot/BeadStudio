@@ -29,22 +29,24 @@ public struct IroningSimulatorView: View {
 
         Group {
             if isCompact {
-                VStack(spacing: 0) {
+                VStack(spacing: 6) {
                     ironingBoardCanvas
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    Divider()
                     ironingControlSidebar
-                        .frame(height: 250)
-                        .background(.background)
+                        .frame(height: 255)
+                        .liquidGlassCard(cornerRadius: 24)
+                        .padding(.horizontal, 10)
+                        .padding(.bottom, 6)
                 }
             } else {
-                HStack(spacing: 0) {
+                HStack(spacing: 10) {
                     ironingBoardCanvas
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    Divider()
                     ironingControlSidebar
-                        .frame(width: 305)
-                        .background(.background)
+                        .frame(width: 308)
+                        .liquidGlassCard(cornerRadius: 22)
+                        .padding(.trailing, 10)
+                        .padding(.bottom, 10)
                 }
             }
         }
@@ -56,28 +58,7 @@ public struct IroningSimulatorView: View {
                 let layout = computeLayout(in: geo.size)
 
                 ZStack {
-                    // 背景：脱板展示模式使用暖调手作桌面背景，钉板模式使用耐热熨烫垫背景
-                    if vm.detachedDisplayMode {
-                        LinearGradient(
-                            colors: [
-                                Color(red: 0.96, green: 0.93, blue: 0.88),
-                                Color(red: 0.90, green: 0.85, blue: 0.78)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                        .ignoresSafeArea()
-                    } else {
-                        LinearGradient(
-                            colors: [
-                                Color(red: 0.23, green: 0.25, blue: 0.30),
-                                Color(red: 0.17, green: 0.19, blue: 0.23)
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                        .ignoresSafeArea()
-                    }
+                    // 透出顶层 LiquidAmbientBackground (.ironing / .showcase) 极光底景
 
                     // 拼豆与热熔渲染层 + 双指自由放大拖拽层
                     ZStack {
@@ -250,13 +231,12 @@ public struct IroningSimulatorView: View {
                                 ? "成品预览 · 融合度 \(Int(round(vm.project.averageFusion * 100)))%"
                                 : "按住画圈拖动熨斗加热 · 融合度 \(Int(round(vm.project.averageFusion * 100)))%"
                             )
-                            .font(.caption.weight(.bold))
+                            .font(.caption.weight(.bold).monospacedDigit())
                             .lineLimit(1)
                         }
-                        .padding(.horizontal, 14)
+                        .padding(.horizontal, 15)
                         .padding(.vertical, 8)
-                        .background(.regularMaterial, in: Capsule())
-                        .shadow(color: .black.opacity(0.15), radius: 8, y: 3)
+                        .liquidGlassCapsule(interactive: false)
                         .padding(.top, 12)
 
                         Spacer()
@@ -295,10 +275,9 @@ public struct IroningSimulatorView: View {
                                 .font(.caption.weight(.medium))
                                 .buttonStyle(.plain)
                             }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(.regularMaterial, in: Capsule())
-                            .shadow(color: .black.opacity(0.12), radius: 5, y: 2)
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 7)
+                            .liquidGlassCapsule(interactive: true)
                         }
                         .padding(12)
                     }
