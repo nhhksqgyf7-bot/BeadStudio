@@ -56,10 +56,15 @@ jobs:
             fi
           done
 
+          CLEAN_TEAM_ID="$(printf '%s' "$APPLE_TEAM_ID" | tr -d '[:space:]')"
+          CLEAN_KEY_ID="$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')"
+          CLEAN_ISSUER_ID="$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')"
+          CLEAN_BUNDLE="$(printf '%s' "${BUNDLE_ID:-com.liliu.beadstudio}" | tr -d '[:space:]')"
+
           PLATFORM="${{ github.event.inputs.platform || 'all' }}"
           if [[ "$PLATFORM" == "all" || "$PLATFORM" == "macos" ]]; then
             if [ -z "$MAC_INSTALLER_CERT_P12_BASE64" ] || [ -z "$MAC_INSTALLER_CERT_PASSWORD" ]; then
-              echo "::error::上传 macOS 到 Mac App Store 需要配置 MAC_INSTALLER_CERT_P12_BASE64 和 MAC_INSTALLER_CERT_PASSWORD（3rd Party Mac Developer Installer / Mac Installer Distribution 证书）。"
+              echo "::error::上传 macOS 到 Mac App Store 需要配置 MAC_INSTALLER_CERT_P12_BASE64 和 MAC_INSTALLER_CERT_PASSWORD。"
               exit 1
             fi
           fi
@@ -77,21 +82,25 @@ jobs:
             BUILD_NUM="${GITHUB_RUN_NUMBER}"
           fi
 
-          BUNDLE="${BUNDLE_ID:-com.laba.beadstudio.20261230}"
-
           echo "platform=$PLATFORM" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "build_number=$BUILD_NUM" >> "$GITHUB_OUTPUT"
-          echo "bundle_id=$BUNDLE" >> "$GITHUB_OUTPUT"
-          echo "目标平台: $PLATFORM | 版本: $VERSION ($BUILD_NUM) | Bundle ID: $BUNDLE"
+          echo "bundle_id=$CLEAN_BUNDLE" >> "$GITHUB_OUTPUT"
+          echo "team_id=$CLEAN_TEAM_ID" >> "$GITHUB_OUTPUT"
+          echo "key_id=$CLEAN_KEY_ID" >> "$GITHUB_OUTPUT"
+          echo "issuer_id=$CLEAN_ISSUER_ID" >> "$GITHUB_OUTPUT"
+          echo "目标平台: $PLATFORM | 版本: $VERSION ($BUILD_NUM) | Bundle ID: $CLEAN_BUNDLE"
 
       - name: Show Xcode version
         run: xcodebuild -version
 
       - name: Install signing certificates & App Store Connect API key
+        id: certs
         run: |
-          mkdir -p "$RUNNER_TEMP/asc"
-          echo -n "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+          mkdir -p "$RUNNER_TEMP/asc" "$HOME/.appstoreconnect/private_keys"
+          KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${{ steps.vars.outputs.key_id }}.p8"
+          printf '%s' "$ASC_KEY_P8_BASE64" | tr -d '[:space:]' | base64 --decode > "$KEY_PATH"
+          echo "key_path=$KEY_PATH" >> "$GITHUB_OUTPUT"
 
           KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
           KEYCHAIN_PASSWORD="$(uuidgen)"
@@ -100,15 +109,17 @@ jobs:
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
 
-          echo -n "$APPLE_DIST_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/asc/dist.p12"
-          security import "$RUNNER_TEMP/asc/dist.p12" \
+          DIST_P12="$RUNNER_TEMP/asc/dist.p12"
+          printf '%s' "$APPLE_DIST_CERT_P12_BASE64" | tr -d '[:space:]' | base64 --decode > "$DIST_P12"
+          security import "$DIST_P12" \
             -P "$APPLE_DIST_CERT_PASSWORD" \
             -A -t cert -f pkcs12 \
             -k "$KEYCHAIN_PATH"
 
           if [ -n "$MAC_INSTALLER_CERT_P12_BASE64" ]; then
-            echo -n "$MAC_INSTALLER_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/asc/mac_installer.p12"
-            security import "$RUNNER_TEMP/asc/mac_installer.p12" \
+            MAC_P12="$RUNNER_TEMP/asc/mac_installer.p12"
+            printf '%s' "$MAC_INSTALLER_CERT_P12_BASE64" | tr -d '[:space:]' | base64 --decode > "$MAC_P12"
+            security import "$MAC_P12" \
               -P "$MAC_INSTALLER_CERT_PASSWORD" \
               -A -t cert -f pkcs12 \
               -k "$KEYCHAIN_PATH"
@@ -116,30 +127,25 @@ jobs:
 
           security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
           security set-key-partition-list -S apple-tool:,apple:,codesign: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+          security find-identity -v "$KEYCHAIN_PATH"
 
-      - name: Generate ExportOptions.plist
-        run: |
-          cat > "$RUNNER_TEMP/asc/ExportOptions.plist" <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>destination</key>
-            <string>upload</string>
-            <key>method</key>
-            <string>app-store-connect</string>
-            <key>signingStyle</key>
-            <string>automatic</string>
-            <key>teamID</key>
-            <string>${APPLE_TEAM_ID}</string>
-            <key>manageAppVersionAndBuildNumber</key>
-            <false/>
-          </dict>
-          </plist>
-          EOF
+          INSTALLER_CN="$(security find-identity -v "$KEYCHAIN_PATH" | grep -E 'Mac Installer|3rd Party Mac Developer Installer' | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || true)"
+          echo "installer_cn=$INSTALLER_CN" >> "$GITHUB_OUTPUT"
+          echo "dist_p12=$DIST_P12" >> "$GITHUB_OUTPUT"
+          echo "Detected Mac Installer Cert: ${INSTALLER_CN:-none}"
 
-      - name: Archive & Upload iOS / iPadOS to App Store Connect
+      - name: Fetch App Store provisioning profiles via REST API
+        id: profiles
+        env:
+          CLEAN_KEY_ID: ${{ steps.vars.outputs.key_id }}
+          CLEAN_ISSUER_ID: ${{ steps.vars.outputs.issuer_id }}
+          ASC_KEY_PATH: ${{ steps.certs.outputs.key_path }}
+          CLEAN_BUNDLE: ${{ steps.vars.outputs.bundle_id }}
+          TARGET_PLATFORM: ${{ steps.vars.outputs.platform }}
+          DIST_P12_PATH: ${{ steps.certs.outputs.dist_p12 }}
+        run: python3 scripts/fetch_profiles.py
+
+      - name: Archive, Export & Upload iOS / iPadOS
         if: steps.vars.outputs.platform == 'all' || steps.vars.outputs.platform == 'ios'
         run: |
           xcodebuild archive \
@@ -148,25 +154,52 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/BeadStudio-iOS.xcarchive" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            DEVELOPMENT_TEAM="${{ steps.vars.outputs.team_id }}" \
             PRODUCT_BUNDLE_IDENTIFIER="${{ steps.vars.outputs.bundle_id }}" \
             MARKETING_VERSION="${{ steps.vars.outputs.version }}" \
             CURRENT_PROJECT_VERSION="${{ steps.vars.outputs.build_number }}" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="${{ steps.profiles.outputs.ios_profile_uuid }}"
+
+          cat > "$RUNNER_TEMP/asc/ExportOptions-iOS.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
+            <key>teamID</key>
+            <string>${{ steps.vars.outputs.team_id }}</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>${{ steps.vars.outputs.bundle_id }}</key>
+              <string>${{ steps.profiles.outputs.ios_profile_uuid }}</string>
+            </dict>
+          </dict>
+          </plist>
+          EOF
 
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/BeadStudio-iOS.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/asc/ExportOptions.plist" \
-            -exportPath "$RUNNER_TEMP/export-ios" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            -exportOptionsPlist "$RUNNER_TEMP/asc/ExportOptions-iOS.plist" \
+            -exportPath "$RUNNER_TEMP/export-ios"
 
-      - name: Archive & Upload macOS to App Store Connect
+          IPA_FILE="$(find "$RUNNER_TEMP/export-ios" -name "*.ipa" | head -n 1)"
+          echo "Uploading iOS IPA: $IPA_FILE"
+          xcrun altool --upload-app \
+            -f "$IPA_FILE" \
+            -t ios \
+            --apiKey "${{ steps.vars.outputs.key_id }}" \
+            --apiIssuer "${{ steps.vars.outputs.issuer_id }}"
+
+      - name: Archive, Export & Upload macOS
         if: steps.vars.outputs.platform == 'all' || steps.vars.outputs.platform == 'macos'
         run: |
           xcodebuild archive \
@@ -175,26 +208,55 @@ jobs:
             -configuration Release \
             -destination "generic/platform=macOS" \
             -archivePath "$RUNNER_TEMP/BeadStudio-macOS.xcarchive" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            DEVELOPMENT_TEAM="${{ steps.vars.outputs.team_id }}" \
             PRODUCT_BUNDLE_IDENTIFIER="${{ steps.vars.outputs.bundle_id }}" \
             MARKETING_VERSION="${{ steps.vars.outputs.version }}" \
             CURRENT_PROJECT_VERSION="${{ steps.vars.outputs.build_number }}" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="${{ steps.profiles.outputs.macos_profile_uuid }}"
+
+          cat > "$RUNNER_TEMP/asc/ExportOptions-macOS.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>signingCertificate</key>
+            <string>Apple Distribution</string>
+            <key>installerSigningCertificate</key>
+            <string>${{ steps.certs.outputs.installer_cn }}</string>
+            <key>teamID</key>
+            <string>${{ steps.vars.outputs.team_id }}</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>${{ steps.vars.outputs.bundle_id }}</key>
+              <string>${{ steps.profiles.outputs.macos_profile_uuid }}</string>
+            </dict>
+          </dict>
+          </plist>
+          EOF
 
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/BeadStudio-macOS.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/asc/ExportOptions.plist" \
-            -exportPath "$RUNNER_TEMP/export-macos" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            -exportOptionsPlist "$RUNNER_TEMP/asc/ExportOptions-macOS.plist" \
+            -exportPath "$RUNNER_TEMP/export-macos"
+
+          PKG_FILE="$(find "$RUNNER_TEMP/export-macos" -name "*.pkg" | head -n 1)"
+          echo "Uploading macOS PKG: $PKG_FILE"
+          xcrun altool --upload-app \
+            -f "$PKG_FILE" \
+            -t macos \
+            --apiKey "${{ steps.vars.outputs.key_id }}" \
+            --apiIssuer "${{ steps.vars.outputs.issuer_id }}"
 
       - name: Clean up temporary secrets
         if: always()
         run: |
           security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db" 2>/dev/null || true
-          rm -rf "$RUNNER_TEMP/asc"
+          rm -rf "$RUNNER_TEMP/asc" "$HOME/.appstoreconnect/private_keys"
