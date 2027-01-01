@@ -29,7 +29,7 @@ on:
 jobs:
   upload-appstore:
     name: Archive & Upload to App Store Connect
-    runs-on: macos-15
+    runs-on: macos-26
 
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
